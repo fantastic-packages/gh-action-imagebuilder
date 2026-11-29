@@ -62,7 +62,7 @@ jobs:
             src/gz|fantastic_packages|https://raw.githubusercontent.com/fantastic-packages/releases/archive/${{ env.BRANCH }}/packages/${{ matrix.arch }}/packages
             src/gz|fantastic_luci|https://raw.githubusercontent.com/fantastic-packages/releases/archive/${{ env.BRANCH }}/packages/${{ matrix.arch }}/luci
             src/gz|fantastic_special|https://raw.githubusercontent.com/fantastic-packages/releases/archive/${{ env.BRANCH }}/packages/${{ matrix.arch }}/special
-          NO_LOCAL_REPOS: 1
+          NO_LOCAL_REPO: 1
           KEY_VERIFY: >-
             dW50cnVzdGVkIGNvbW1lbnQ6IFB1YmxpYyB1c2lnbiBrZXkgZm9yIGZhbnRhc3RpYy1wYWNrYWdlcyBidWlsZHMKUldSVC95dG1jaVE5S0ZqSEU4RFE5N3BpWDdvSHZkcjQ5SDNWTGxKRHVKTm11YUtGZ3VPcndYQkcK
           PACKAGES: nano fastfetch luci-app-ipinfo

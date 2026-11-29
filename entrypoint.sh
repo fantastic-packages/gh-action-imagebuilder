@@ -78,7 +78,7 @@ regexp='src imagebuilder file:packages'
 if [ -n "$NO_DEFAULT_REPOS" ]; then
 	sed -i 's|^src/gz|## src/gz|' repositories.conf
 fi
-if [ -z "$NO_LOCAL_REPOS" ]; then
+if [ -z "$NO_LOCAL_REPO" -a -z "$NO_LOCAL_REPOS" ]; then
 	sed -i "/$regexp/i\\src custom file://$REPO_DIR" repositories.conf
 fi
 for EXTRA_REPO in $EXTRA_REPOS; do

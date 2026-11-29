@@ -76,7 +76,7 @@ jobs:
             src/gz|fantastic_packages|https://raw.githubusercontent.com/fantastic-packages/releases/archive/${{ env.BRANCH }}/packages/${{ matrix.arch }}/packages
             src/gz|fantastic_luci|https://raw.githubusercontent.com/fantastic-packages/releases/archive/${{ env.BRANCH }}/packages/${{ matrix.arch }}/luci
             src/gz|fantastic_special|https://raw.githubusercontent.com/fantastic-packages/releases/archive/${{ env.BRANCH }}/packages/${{ matrix.arch }}/special
-          NO_LOCAL_REPOS: 1
+          NO_LOCAL_REPO: 1
           KEY_VERIFY: >-
             dW50cnVzdGVkIGNvbW1lbnQ6IFB1YmxpYyB1c2lnbiBrZXkgZm9yIGZhbnRhc3RpYy1wYWNrYWdlcyBidWlsZHMKUldSVC95dG1jaVE5S0ZqSEU4RFE5N3BpWDdvSHZkcjQ5SDNWTGxKRHVKTm11YUtGZ3VPcndYQkcK
           PACKAGES: nano fastfetch
@@ -113,7 +113,8 @@ The action reads a few env variables:
 * `KEY_VERIFY` public keys for `usign` used to verify repos. Format is `'<key1 string>'
   '<key2 string>' '<key3 string>'`. key string must be preprocessed into base64 str
 * `NO_DEFAULT_REPOS` disable adding the default ImageBuilder repos
-* `NO_LOCAL_REPOS` disable adding the `REPO_DIR` as repo
+* `NO_LOCAL_REPO` disable adding the `REPO_DIR` as repo
+* `NO_LOCAL_REPOS` (Deprecated) disable adding the `REPO_DIR` as repo
 * `NO_SIGNATURE_CHECK` not check packages signature. If your repos is not
   signed by `usign`, please enable this.
 * `DISABLED_SERVICES` which services in `/etc/init.d/` should be disabled
