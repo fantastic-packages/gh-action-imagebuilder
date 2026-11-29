@@ -79,7 +79,7 @@ jobs:
             https://raw.githubusercontent.com/fantastic-packages/releases/gh-pages/${{ env.BRANCH }}/packages/${{ matrix.arch }}/packages/packages.adb
             https://raw.githubusercontent.com/fantastic-packages/releases/gh-pages/${{ env.BRANCH }}/packages/${{ matrix.arch }}/luci/packages.adb
             https://raw.githubusercontent.com/fantastic-packages/releases/gh-pages/${{ env.BRANCH }}/packages/${{ matrix.arch }}/special/packages.adb
-          NO_LOCAL_REPOS: 1
+          NO_LOCAL_REPO: 1
           PUBLIC_KEY_VERIFY: >-
             LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0NCk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVAxYkJEVDRSMVF1aFVXWTVxcUkxRk5RMHJzaEUNCk9oNTF4ZVZjTGFab1lrVVdOVEJVdGxUUU5Hc1dJY0ZGbjY2Y3VuNERGWTFrTFR6RjhrNVYxNDBaWGc9PQ0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tDQoK
           PACKAGES: nano fastfetch
@@ -116,7 +116,8 @@ The action reads a few env variables:
 * `PUBLIC_KEY_VERIFY` public keys for `apk` used to verify repos. Format is `'<key1 string>'
   '<key2 string>' '<key3 string>'`. key string must be preprocessed into base64 str
 * `NO_DEFAULT_REPOS` disable adding the default ImageBuilder repos
-* `NO_LOCAL_REPOS` disable adding the `REPO_DIR` as repo
+* `NO_LOCAL_REPO` disable adding the `REPO_DIR` as repo
+* `NO_LOCAL_REPOS` (Deprecated) disable adding the `REPO_DIR` as repo
 * `DISABLED_SERVICES` which services in `/etc/init.d/` should be disabled
 * `PROFILE` override the default target profile. List available via `make info`, Or
   query via `https://downloads.openwrt.org/releases/<version>/targets/<target>/<subtarget>/`

@@ -82,7 +82,7 @@ n=$(sed -n '$=' repositories)
 if [ -n "$NO_DEFAULT_REPOS" ]; then
 	sed -i 's|^http|# http|' repositories
 fi
-if [ -z "$NO_LOCAL_REPOS" ]; then
+if [ -z "$NO_LOCAL_REPO" -a -z "$NO_LOCAL_REPOS" ]; then
 	sed -i "${n}a\\file://$REPO_DIR/packages.adb" repositories
 fi
 for EXTRA_REPO in $EXTRA_REPOS; do
